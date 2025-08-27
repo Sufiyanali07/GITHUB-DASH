@@ -94,10 +94,10 @@ export default function Repositories() {
 
   return (
     <div className="flex-1 space-y-4 p-4 pt-6">
-      <div className="flex items-center justify-between space-y-2">
+      <div className="flex flex-col space-y-4 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
         <h2 className="text-3xl font-bold tracking-tight">Repositories</h2>
         <div className="flex items-center space-x-2">
-          <Button onClick={fetchRepositories}>
+          <Button onClick={fetchRepositories} className="w-full sm:w-auto">
             <GitBranch className="mr-2 h-4 w-4" />
             Refresh
           </Button>

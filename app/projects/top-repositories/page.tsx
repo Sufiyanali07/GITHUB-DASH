@@ -85,13 +85,14 @@ export default function TopRepositories() {
 
   return (
     <div className="flex-1 space-y-4 p-4 pt-6">
-      <div className="flex items-center justify-between space-y-2">
+      <div className="flex flex-col space-y-4 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
         <h2 className="text-3xl font-bold tracking-tight">Top Repositories</h2>
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-col space-y-2 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-2">
           <Button
             variant={sortBy === 'stars' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSortBy('stars')}
+            className="w-full sm:w-auto"
           >
             <Star className="mr-2 h-4 w-4" />
             Stars
@@ -100,6 +101,7 @@ export default function TopRepositories() {
             variant={sortBy === 'forks' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSortBy('forks')}
+            className="w-full sm:w-auto"
           >
             <GitFork className="mr-2 h-4 w-4" />
             Forks
@@ -108,6 +110,7 @@ export default function TopRepositories() {
             variant={sortBy === 'updated' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSortBy('updated')}
+            className="w-full sm:w-auto"
           >
             <Calendar className="mr-2 h-4 w-4" />
             Updated

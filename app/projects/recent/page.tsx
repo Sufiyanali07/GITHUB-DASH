@@ -105,13 +105,14 @@ export default function RecentProjects() {
 
   return (
     <div className="flex-1 space-y-4 p-4 pt-6">
-      <div className="flex items-center justify-between space-y-2">
+      <div className="flex flex-col space-y-4 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
         <h2 className="text-3xl font-bold tracking-tight">Recent Projects</h2>
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-col space-y-2 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-2">
           <Button
             variant={timeFilter === 'week' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setTimeFilter('week')}
+            className="w-full sm:w-auto"
           >
             Week
           </Button>
@@ -119,6 +120,7 @@ export default function RecentProjects() {
             variant={timeFilter === 'month' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setTimeFilter('month')}
+            className="w-full sm:w-auto"
           >
             Month
           </Button>
@@ -126,6 +128,7 @@ export default function RecentProjects() {
             variant={timeFilter === 'quarter' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setTimeFilter('quarter')}
+            className="w-full sm:w-auto"
           >
             Quarter
           </Button>
@@ -133,6 +136,7 @@ export default function RecentProjects() {
             variant={timeFilter === 'all' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setTimeFilter('all')}
+            className="w-full sm:w-auto"
           >
             All Time
           </Button>
@@ -213,7 +217,7 @@ export default function RecentProjects() {
         {filteredRepos.map((repo) => (
           <Card key={repo.id} className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
-              <div className="flex items-start justify-between">
+              <div className="flex flex-col space-y-4 sm:flex-row sm:items-start sm:justify-between sm:space-y-0">
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-2">
                     <Badge variant="outline" className="text-xs">
@@ -236,7 +240,7 @@ export default function RecentProjects() {
                     {repo.description || "No description available"}
                   </CardDescription>
                 </div>
-                <Button variant="outline" size="sm" asChild>
+                <Button variant="outline" size="sm" asChild className="w-full sm:w-auto">
                   <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="mr-2 h-3 w-3" />
                     View

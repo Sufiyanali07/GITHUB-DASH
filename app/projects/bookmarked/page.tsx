@@ -138,13 +138,14 @@ export default function BookmarkedProjects() {
 
   return (
     <div className="flex-1 space-y-4 p-4 pt-6">
-      <div className="flex items-center justify-between space-y-2">
+      <div className="flex flex-col space-y-4 sm:flex-row sm:items-center sm:justify-between sm:space-y-0">
         <h2 className="text-3xl font-bold tracking-tight">Bookmarked Projects</h2>
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-col space-y-2 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-2">
           <Button
             variant={sortBy === 'recent' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSortBy('recent')}
+            className="w-full sm:w-auto"
           >
             <Calendar className="mr-2 h-4 w-4" />
             Recent
@@ -153,6 +154,7 @@ export default function BookmarkedProjects() {
             variant={sortBy === 'name' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSortBy('name')}
+            className="w-full sm:w-auto"
           >
             Name
           </Button>
@@ -160,6 +162,7 @@ export default function BookmarkedProjects() {
             variant={sortBy === 'stars' ? 'default' : 'outline'}
             size="sm"
             onClick={() => setSortBy('stars')}
+            className="w-full sm:w-auto"
           >
             <Star className="mr-2 h-4 w-4" />
             Stars
@@ -220,7 +223,7 @@ export default function BookmarkedProjects() {
         {filteredAndSortedRepos.map((repo) => (
           <Card key={repo.id} className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
-              <div className="flex items-start justify-between">
+              <div className="flex flex-col space-y-4 sm:flex-row sm:items-start sm:justify-between sm:space-y-0">
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-2">
                     <Badge variant="outline" className="text-xs">
@@ -250,8 +253,8 @@ export default function BookmarkedProjects() {
                     </div>
                   )}
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Button variant="outline" size="sm" asChild>
+                <div className="flex flex-col space-y-2 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-2">
+                  <Button variant="outline" size="sm" asChild className="w-full sm:w-auto">
                     <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="mr-2 h-3 w-3" />
                       View
@@ -261,6 +264,7 @@ export default function BookmarkedProjects() {
                     variant="outline" 
                     size="sm"
                     onClick={() => removeBookmark(repo.id)}
+                    className="w-full sm:w-auto"
                   >
                     <Trash2 className="h-3 w-3" />
                   </Button>
